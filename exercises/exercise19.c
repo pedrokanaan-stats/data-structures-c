@@ -4,8 +4,11 @@ int main()
 {
     int x = 42;
     int *p;
-    *p = &x;
+    p = &x;
+    *p = 10;
 
-    printf("%d", *p);
+    printf("%d\n", x);
+    printf("%d\n", *p);
+    printf("%p\n", p);
     return 0;
 }
