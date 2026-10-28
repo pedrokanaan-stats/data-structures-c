@@ -74,3 +74,20 @@ void DestruirFila(p_fila f){
     free(f);
 }
 
+
+//INTERFACE COM VETOR CIRCULAR
+typedef struct fila{
+    int *dados;
+    int capacidade;
+    int n;
+    int inicio;
+    int fim;
+} fila;
+
+
+//ENFILEIRAR: O(1)
+p_fila Enfileirar(p_fila, int x){
+    p_no novo = malloc(sizeof(struct no));
+    novo->dado = x;
+    novo
+}
