@@ -92,45 +92,87 @@ void InOrdem(p_no raiz){
 }
 
 
-//EXERCÍCIOS
+//ÁRVORE DE BUSCA
 
 
-//Escreva uma função que calcula o número de folhas em uma árvore dada.
-int NumeroFolhas(p_no raiz){
-    if (raiz == NULL){
-        return 0;    
-    }
-    
-    if (raiz->esq == NULL && raiz->dir == NULL){
-        return 1;    
+//BUSCAR
+p_no Buscar(p_no raiz, int x){
+    if (raiz == NULL || raiz->dado = x){
+        return raiz;
     }
 
-    return NumeroFolhas(raiz->esq) + NumeroFOlhas(raiz->dir);
+    if (x < raiz->dado){
+        return Buscar(raiz->esq, x);
+    }
+    else{
+        return Buscar(raiz->dir, x);
+    }
 }
 
-//Escreva uma função recursiva que apaga todas as folhas de uma árvore que tenham a chave igual a um valor dado.
-p_no ApagaFolha(p_no raiz, int x){
+//INSERIR
+p_no Inserir(p_no raiz, int x){
     if (raiz == NULL){
-        return raiz;    
+        p_no novo = malloc(sizeof(struct no));
+        novo->dado = x;
+        novo->esq = NULL;
+        novo->dir = NULL; 
+        return novo;  
     }
 
-    if (raiz->esq == NULL & raiz->dir == NULL && raiz->dado == x){
-        free(raiz);
-        return NULL;    
+    if (x < raiz->dado){
+        raiz->esq = Inserir(raiz->esq, x);
+    }
+    else{
+        raiz->dir = Inserir(raiz->dir, x);
     }
 
-    raiz->esq = ApagaFolha(raiz->esq, x);
-    raiz->dir = ApagaFolha(raiz->dir, x);
     return raiz;
 }
 
-//Escreva uma função que compara se duas árvores binárias são iguais.
-int iguais(p_no arvore1 , p_no arvore2) {
-     if (arvore1 == NULL && arvore2 == NULL)
-     return 1;
-     if (arvore1 == NULL || arvore2 == NULL)
-     return 0;
-     return arvore1 ->dado == arvore2 ->dado &&
-     iguais(arvore1 ->esq , arvore2 ->esq) &&
-     iguais(arvore1 ->dir , arvore2 ->dir);
+//MINIMO
+p_no Minimo(p_no raiz){
+
+    if (raiz == NULL) {
+        return NULL;
+    }
+
+    if (raiz->esq != NULL){
+        return Minimo(raiz->esq);    
+    }
+    
+    return raiz;
 }
+
+//MÁXIMO
+p_no Maximo(p_no raiz){
+
+    if (raiz == NULL) {
+        return NULL;
+    }
+
+    if (raiz->dir != NULL){
+        return Maximo(raiz->dir);    
+    }
+    
+    return raiz;
+}
+
+//SUCESSOR
+p_no sucessor(p_no x) {
+    if (x->dir != NULL)
+        return minimo(x->dir);
+    else
+        return ancestral_a_direita(x);
+}
+
+p_no ancestral_a_direita(p_no x) {
+    if (x == NULL)
+        return NULL;
+    if (x->pai == NULL || x->pai ->esq == x)
+        return x->pai;
+    else
+        return ancestral_a_direita(x->pai);
+}
+
+//REMOÇÃO
+
