@@ -69,3 +69,19 @@ int Soma(p_no raiz){
     
     return soma + Soma(raiz->esq) + Soma(raiz->dir);
 }
+
+//Escreva uma função que retorna quantos nós na árvore possuem valor ímpar.
+int Impar(p_no raiz){
+    if (raiz == NULL){
+        return 0;    
+    }
+
+    if (raiz->dado % 2 == 0){
+        int sou_impar = 0;
+    }
+    else{
+        int sou_impar = 1;    
+    }
+
+    return sou_impar + Impar(raiz->esq) + Impar(raiz->dir);
+}
