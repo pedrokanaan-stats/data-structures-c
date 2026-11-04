@@ -97,10 +97,10 @@ void InOrdem(p_no raiz){
 
 //BUSCAR
 p_no Buscar(p_no raiz, int x){
-    if (raiz == NULL || raiz->dado = x){
+    if (raiz == NULL || raiz->dado == x){
         return raiz;
     }
-
+    
     if (x < raiz->dado){
         return Buscar(raiz->esq, x);
     }
@@ -109,14 +109,31 @@ p_no Buscar(p_no raiz, int x){
     }
 }
 
+//MÍNIMO
+p_no Minimo(p_no raiz){
+    if (raiz == NULL || raiz->esq == NULL){
+        return raiz;
+    }
+
+    return Minimo(raiz->esq);
+}
+
+//MÁXIMO
+p_no Maximo(p_no raiz){
+    if (raiz == NULL || raiz->dir == NULL){
+        return raiz;
+    }
+
+    return Minimo(raiz->dir);
+}
+
 //INSERIR
 p_no Inserir(p_no raiz, int x){
     if (raiz == NULL){
         p_no novo = malloc(sizeof(struct no));
         novo->dado = x;
         novo->esq = NULL;
-        novo->dir = NULL; 
-        return novo;  
+        novo->dir = NULL;
     }
 
     if (x < raiz->dado){
@@ -129,50 +146,24 @@ p_no Inserir(p_no raiz, int x){
     return raiz;
 }
 
-//MINIMO
-p_no Minimo(p_no raiz){
-
-    if (raiz == NULL) {
-        return NULL;
-    }
-
-    if (raiz->esq != NULL){
-        return Minimo(raiz->esq);    
-    }
-    
-    return raiz;
-}
-
-//MÁXIMO
-p_no Maximo(p_no raiz){
-
-    if (raiz == NULL) {
-        return NULL;
-    }
-
-    if (raiz->dir != NULL){
-        return Maximo(raiz->dir);    
-    }
-    
-    return raiz;
-}
-
 //SUCESSOR
-p_no sucessor(p_no x) {
-    if (x->dir != NULL)
-        return minimo(x->dir);
-    else
-        return ancestral_a_direita(x);
+p_no Sucessor(p_no x){
+    if (x->dir != NULL){
+        return Minimo(x->dir);
+    }
+    else{
+        return Ancestral_direita(x);
+    }
 }
 
-p_no ancestral_a_direita(p_no x) {
-    if (x == NULL)
-        return NULL;
-    if (x->pai == NULL || x->pai ->esq == x)
+p_no Ancestral_direita(p_no x){
+    if (x == NULL){
+        return x;
+    }
+    if (x->pai == NULL || x->pai->esq == x){
         return x->pai;
-    else
-        return ancestral_a_direita(x->pai);
+    }
+    else{
+        return Ancestral_direita(x->pai);
+    }
 }
-
-//REMOÇÃO
-

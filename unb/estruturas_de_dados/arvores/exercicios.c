@@ -187,3 +187,38 @@ int Estrito(p_no raiz){
 
     return Estrito(raiz->esq) && Estrito(raiz->dir);
 }
+
+
+//ÁRVORES DE BUSCA
+
+//Escreva a função p_no buscar_iterativo(p_no raiz, int chave) que busca uma chave na ABB sem usar recursão. Se achar, retorna o nó; se não achar, retorna NULL.
+p_no buscar_iterativo(p_no raiz, int chave) {
+    // Enquanto não chegarmos em um nó vazio E não acharmos a chave
+    while (raiz != NULL && raiz->chave != chave) {
+        // A cada passo, decidimos para onde ir
+        if (chave < raiz->chave)
+            raiz = raiz->esq;
+        else
+            raiz = raiz->dir;
+    }
+    return raiz; // Se for NULL, não achou. Se não, achou.
+}
+
+//Escreva uma função p_no maximo(p_no raiz) que retorna o nó com a maior chave da árvore.
+p_no maximo(p_no raiz){
+    if (raiz == NULL || raiz->dir == NULL){
+        return raiz;
+    }
+    return maximo(raiz->dir);
+}
+
+//Escreva uma função void imprime_decrescente(p_no raiz) que imprime as chaves da árvore em ordem decrescente.
+void imprime_decrescente(p_no raiz){
+    if (raiz != NULL){
+        imprime_decrescente(raiz->dir);
+        printf("%d", raiz->dado);
+        imprime_decrescente(raiz->esq);
+    }
+}
+
+//
