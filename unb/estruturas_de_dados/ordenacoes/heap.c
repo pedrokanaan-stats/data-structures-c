@@ -92,7 +92,7 @@ void DesceHeap(p_fp fprio, int k){
     }
 }
 
-//MUDAR PRIORIDADE: O(log n)
+//MUDAR PRIORIDADE: O(log n) se sabe a posição do item, se não, é O(n)
 
 
 void MudaPrioridade(p_fp fprio, int k, int valor){
