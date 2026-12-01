@@ -54,6 +54,23 @@ void RemoverAresta(p_grafo g, int u, int v){
     g->adj[v][u] = 0;
 }
 
+//TEM ARESTA: O(1)
+int TemAresta(p_grafo g, int u, int v){
+    return g->adj[u][v];
+}
+
+//IMPRIMIR ARESTAS: O(n²)
+void ImprimirArestas(p_grafo g){
+    int u, v;
+    for (u = 0; u < v->n; u++){
+        for (v = u + 1; v < g->n; v++){
+            if (g->adj[u][v]){
+                printf("{%d, %d}", u, v);        
+            }
+        }    
+    }
+}
+
 //GRAU: NÚMERO DE VIZINHOS: O(n)
 int Grau(p_grafo g, int v){
     int i, grau = 0;
@@ -161,3 +178,93 @@ void RemoverAresta(p_grafo g, int v, int u){
     g->adj[u] = RemoverLista(g->adj[u], v);
 }
 
+//TEM ARESTA: O(n)
+int TemAresta(p_grafo g, int u, int v){
+    p_no t;
+    for (t = g->adj[u]; t != NULL; t->prox){
+        if (t->v == v){
+            return 1;        
+        }  
+    } 
+    return 0;
+}
+
+//IMPRIME ARESTA
+void ImprimeAresta(p_grafo g){
+    int u;
+    p_no t;
+    for (u = 0; u < g->n; u++){
+        for (t = g->adj[u]; t != NULL; t->prox){
+            printf("{%d, %d}", u, t->v);        
+        }    
+    }
+}
+
+
+//1: Explique a diferença entre Grafo Orientado e Grafo Não-Orientado. Além disso, no contexto de um grafo orientado, qual é a diferença entre o Grau de Entrada e o Grau de Saída de um vértice? Dê um exemplo prático de onde usaríamos um grafo orientado.
+
+Um grafo orientado apresenta arestas que possuem sentido de direção, isto é, saem de um vértice apontando para outro, enquanto no não orientado as arestas não têm direção. O grau de entrada é a quantidade de arestas que apontam para determinado vértice, já o grau de saida é a quantidade de arestas que saem de um. Um exemplo de grafo orientado são páginas de um site, as quais uma aponta para outra.
+
+//2: Um sistema precisa representar uma rede de computadores com 10.000 servidores. Cada servidor se conecta, em média, a apenas 5 outros servidores. Você escolheria implementar o grafo usando Matriz de Adjacências ou Lista de Adjacências? Justifique a sua resposta em termos de uso de memória e cite uma vantagem e uma desvantagem da estrutura escolhida.
+
+Se usar matriz, gasta 10.000 x 10.000 de posições, pois é O(n²), enquanto a lista gastaria só 50.000 posições, pois é O(V + E). Vantagem da lista: Gasta menos e percorre os vizinhos rapido. Desvantagem: Para saber se dois servidores estão conectados, tem q percorrer a lista ( O(grau) ).
+
+//3: Considere um grafo não-orientado representado por Matriz de Adjacências (struct abaixo). Escreva a função int TemAresta(p_grafo g, int u, int v) que retorna 1 se existir aresta entre u e v, e 0 caso contrário. Em seguida, escreva int GrauVertice(p_grafo g, int u) que retorna o grau do vértice u.
+
+typedef struct grafo {
+    int **adj;
+    int n;
+} grafo;
+typedef grafo *p_grafo;
+
+int TemAresta(p_grafo g, int u, int v){
+    return g->adj[u][v];
+}
+
+int GrauVertice(p_grafo g, int u){
+    int grau = 0;
+    for (int i = 0; i < g->n; i++){
+        grau = grau + g->adj[u][i];
+    }
+    return grau;
+}
+
+//4: Considere agora o mesmo grafo, mas representado por Lista de Adjacências (struct abaixo). Escreva a função int TemArestaLista(p_grafo g, int u, int v) que retorna 1 se existir aresta entre u e v, e 0 caso contrário.
+
+typedef struct no *p_no;
+struct no {
+    int v;
+    p_no prox;
+};
+typedef struct grafo {
+    p_no *adj;
+    int n;
+} grafo;
+typedef grafo *p_grafo;
+
+int TemAresta(p_grafo g, int u, int v){
+    p_no t;
+
+    for (t = g->adj[u]; t != NULL; t = t->prox){
+        if (t->v == v){
+            return 1;        
+        }    
+    }
+    return 0;
+}
+
+//5: Funções disponíveis:
+
+//int TemAresta(p_grafo g, int u, int v): Retorna 1 se são vizinhos, 0 caso contrário.
+
+//int Grau(p_grafo g, int u): Retorna o número de vizinhos do vértice u.
+
+//Escreva a função int ContaAmigosDeAmigos(p_grafo g, int u). Ela deve retornar quantas pessoas são "amigas de amigas" de u, mas que ainda não são amigas diretas de u e não são o próprio u.
+
+int ContaAmigosDeAmigos(p_grafo g, int u){
+    int cont = 0;
+
+    for (int i = 0; i < Grau(g, u); i++){
+        if (TemAresta(g, u, i))
+    }
+}
