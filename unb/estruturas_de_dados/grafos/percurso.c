@@ -93,25 +93,4 @@ void busca_em_profundidade(p_grafo g, int *pai, int p, int v){
 
 //BUSCA EM LARGURA
 
-int *busca_em_largura(p_grafo g, int s) {
-    int w, v;
-    int *pai = malloc(g->n * sizeof(int));
-    int *visitado = malloc(g->n * sizeof(int));
-    p_fila f = criar_fila();
-    for (v = 0; v < g->n; v++) { pai[v] = -1; visitado[v] = 0; }
-    enfileira(f, s);
-    pai[s] = s;
-    visitado[s] = 1;
-    while (!fila_vazia(f)) {
-        v = desenfileira(f);
-        for (w = 0; w < g->n; w++)
-            if (g->adj[v][w] && !visitado[w]) {
-                visitado[w] = 1;         // marca JÁ AO ENFILEIRAR (evita repetição na fila)
-                pai[w] = v;
-                enfileira(f, w);
-            }
-    }
-    destroi_fila(f);
-    free(visitado);
-    return pai;
-}
+
