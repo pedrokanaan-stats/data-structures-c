@@ -1,61 +1,94 @@
-//CONCEITOS BÁSICOS
+//REPRESENTAÇÃO
 
-. Orientado: Arestas possuem direção. Ex: Arcos de digrafos, seguidores do insta etc.
-. Grau: Número de vizinhos.
-. Caminho: Sequência de vértices vizinhos não repetidos.
-. Componente Conexa: Grupo de vérticos em que todos se alcançam.
-. Ciclo: Um caminho que começa e termina no mesmo vértice.
+//MATRIZ
 
+//CRIAR GRAFO
+p_grafo CriarGrafo(int n){
+    p_grafo g = malloc(sizeof(struct grafo));
+    g->n = n;
+    g->adj = malloc(n * sizeof(int*));   
 
-//REPRESENTAÇÕES
+    for (int i = 0; i < n; i++){
+        g->adj[i] = malloc(n * sizeof(int));
+        for (int j = 0; j < n; j++){
+            g->adj[i][j] = 0;            
+        }    
+    }
 
-. Matriz
-. Lista ligada
+    return g;
+}
 
-.1: Dada uma matriz de adjacências de um grafo não-orientado, escreva a função int TemAresta(p_grafo g, int u, int v) e int GrauVertice(p_grafo g, int u).
+//DESTRUIR: O(n)
+void DestruirGrafo(p_grafo g){
+    for (int i = 0; i < g->n; i++){
+        free(g->adj[i]);    
+    }
 
+    free(g->adj);
+    free(g);
+}
+
+//INSERIR ARESTA: O(1)
+void InserirAresta(p_grafo g, int u, int v){
+    g->adj[u][v] = 1;
+    g->adj[v][u] = 1;
+}
+
+//REMOVER ARESTA: O(1)
+void RemoverAresta(p_grafo g, int u, int v){
+    g->adj[u][v] = 0;
+    g->adj[v][u] = 0;
+}
+
+//TEM ARESTA: O(1)
 int TemAresta(p_grafo g, int u, int v){
     return g->adj[u][v];
 }
 
-int GrauVertice(p_grafo g, int u){
-    int cont = 0;
-
+//GRAU: O(n²)
+int Grau(p_grafo g, int u){
+    int grau = 0;
     for (int i = 0; i < g->n; i++){
-        cont = cont + g->adj[u][i];    
+        grau = grau + g->adj[u][i];    
     }
-
-    return cont;
+    return grau;
 }
 
-.2: Usando a mesma struct acima, mas agora para uma lista de adjacências, escreva a função int TemArestaLista(p_grafo g, int u, int v)
 
-int TemArestaLista(p_grafo g, int u, int v){
-    p_no t;
+//LISTA
 
-    for (t = g->adj[u]; t != NULL; t = t->prox){
-        if (t->v == v){
-            return 1;        
-        }    
+//CRIAR GRAFO
+p_grafo CriarGrafo(int n){
+    p_grafo g = malloc(sizeof(struct grafo));
+    g->n = n;
+    g->adj = malloc(n * sizeof(p_no));
+
+    for (int i = 0; i < n; i++){
+        g->adj[i] = NULL;    
     }
-    return 0;
+
+    return g;
 }
 
-3.Usando a Matriz de Adjacências de um grafo orientado, escreva a função int GrauEntrada(p_grafo g, int v) que retorna quantos arcos chegam no vértice v.
+//DESTRUIR: O(n²)
+void DestruirLista(p_no lista){
+    if (lista != NULL){
+        DestruirLista(lista->prox);
+        free(lista);    
+    }
+}
 
-int GrauEntrada(p_grafo g, int v){
-    int count = 0;
-
+void DestruirGrafo(p_grafo g){
     for (int i = 0; i < g->n; i++){
-        count = count + g->adj[i][v];    
+        DestruirLista(g->adj[i]);    
     }
-
-    return count;
+    free(g->adj);
+    free(g);
 }
 
 
-//PERCURSO
+//EXERCÍCIOS:
 
-. Busca em profundidade: Vai o mais fundo possível, se não for o vértice de destino, volta ao anterior e segue em outro caminho.
+//INDICAR AMIGOS
 
-. Busca em largura: Passa por todos os vértices nível por nível.
+//TRANSFORMAR DIGRAFO
