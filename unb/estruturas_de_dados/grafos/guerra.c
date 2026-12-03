@@ -191,7 +191,161 @@ p_grafo TransformaDigrafo(p_grafo g){
     
     for (int i = 0; i < novo->n; i++){
         for (p_no t = g->adj[i]; t != NULL; t = t->prox){
-            if (!TemAresta(g, ))        
+            if (!TemAresta(g, v, t->v)){
+                InsereAresta(g, v, t->v);            
+            }        
         }    
     }
+
+    return g;
+}
+
+
+
+//PERCURSO
+
+//BUSCA EM PROFUNDIDADE: O(n²)
+int existe_caminho(p_grafo g, int s, int t){
+    int encontrou, *visitado = malloc(g->n * sizeof(int));
+    
+    for (int i = 0; i < g->n; i++){
+        visitado[i] = 0;    
+    }   
+
+    encontrou = busca_rec(g, visitado, s, t);
+    free(visitado);
+    
+    return encontrou 
+}
+
+int busca_rec(p_grafo g, int *visitado, int v, int t){
+    if (v == t){
+        return 1;    
+    }
+
+    for (int i = 0; i < g->n; i++){
+        if (!visitado[i] && v!= t){
+            if (busca_rec(g, visitado, i, t)){
+                return 1;            
+            }       
+        }   
+    }
+
+    return 0;
+}
+
+//COMPONENTES CONVEXAS: O(n²)
+int *encontra_componentes(p_grafo g){
+    int c = 0;
+    int *componentes = malloc(g->n * sizeof(int));
+
+    for (int i = 0; i < g->n; i++){
+        componentes[i] = -1;    
+    }
+
+    for (int i = 0; i < g->n; i++){
+        visita_rec(g, componentes, c, i);
+        c++;    
+    }
+
+    return componentes;
+}
+
+void visita_rec(p_grafo g, int *componentes, comp, v){
+    p_no t;
+    componentes[v] = comp;
+
+    for (t = g->adj[v]; t != NULL; t = t->prox){
+        if (componentes[t->v] == -1){
+            visita_rec(g, componentes, comp, t->v);            
+        }
+    }
+}
+
+//CAMINHO EM ÁRVORES
+int *encontra_caminhos(p_grafo g, int s){
+    int i, *pai = malloc(g->n * sizeof(int));
+
+    for (i = 0; i < g->n; i++){
+        pai[i] = -1;
+    }
+
+    busca_profundidade(g, pai, s, s);
+    return pai;
+}
+
+void busca_profundidade(p_grafo g, int *pai, int p, int v){
+    p_no t;
+    pai[v] = p;
+
+    for (t = g->adj[v]; t != NULL; t = t->prox){
+        if (pai[t->v] == -1){
+            busca_profundidade(g, pai, v, t->v);        
+        }    
+    }
+}
+
+//BUSCA EM PROFUNDIDADE COM PILHA: O(V²)
+int *busca_profundidade(p_grafo g, int s){
+    int *pai = malloc(g->n * sizeof(int));
+    int *visitado = malloc(g->n * sizeof(int));
+    p_pilha p = CriarPilha();
+
+    for (int i = 0; i < g->n; i++){
+        pai[i] = -1;
+        visitado[i] = 0;    
+    }
+
+    empilhar(p, s);
+
+    pai[s] = s;
+
+    while(!pilha_vazia(p)){
+        v = desempilhar(p);    
+        if(visitado[v]) continue;
+        visitado[v] = 1;
+
+        for (int j = 0; j < g->n; j++){
+            if (g->adj[v][j] && !visitado[j]){
+                pai[j] = v;
+                empilhar(p, j);            
+            }        
+        }
+    }
+
+    destroi_pilha(p);
+    free(visitado);
+    return pai;
+}
+
+//BUSCA EM LARGURA
+int *busca_largura(p_grafo g, int s){
+    int *pai = malloc(g->n * sizeof(int));
+    int *visitado = malloc(g->n * sizeof(int));
+    p_fila f = CriarFila();
+
+    for (int i = 0; i < g->n; i++){
+        pai[i] = -1;
+        visitado[i] = 0;    
+    }
+
+    enfileirar(p, s);
+
+    pai[s] = s;
+    visitado[s] = 1;
+    
+    while(!pilha_vazia(p)){
+        v = desenfileira(f);    
+        for (int j = 0; j < g->n; j++){
+            if (g->adj[v][j] && !visitado[j]){
+                visitado[v] = 1;
+                pai[j] = v;
+                enfileirar(f, j);            
+            }        
+        }
+    }
+
+    destroi_fila(f);
+    free(visitado);
+    return pai;
 }
