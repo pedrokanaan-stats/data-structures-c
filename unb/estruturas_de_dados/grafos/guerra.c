@@ -349,3 +349,87 @@ int *busca_largura(p_grafo g, int s){
     free(visitado);
     return pai;
 }
+
+
+
+//EXERCÍCIOS
+
+//MATRIZ (2 Questões)
+
+//Q1 (Implementação): Escreva a função int GrauEntrada(p_grafo g, int v) para um dígrafo representado por matriz. Qual a complexidade de tempo e espaço?
+
+int GrauEntrada(p_grafo g, int v){
+    int grau = 0;
+    for (int i = 0; i < g->n; i++){
+        grau = grau + g->adj[i][v];    
+    }
+    
+    return grau;
+}
+
+Complexidade de tempo: O(V)
+Complexidade de espaço: O(1)
+
+//Q2 (Usar Funções): Assuma que você tem as funções int TemAresta(p_grafo g, int u, int v) e int Grau(p_grafo g, int u) para uma matriz. Escreva int ContaAmigosComuns(p_grafo g, int u, int v) que retorna quantos amigos em comum u e v têm. Qual a complexidade de tempo?
+
+int ContaAmigosComuns(p_grafo g, int u, int v){
+    int soma = 0;
+    for (int i = 0; i < g->n; i++){
+        if (TemAresta(g, u, i) && TemAresta(g, v, i)){
+            soma++;        
+        }        
+    }
+
+    return soma;
+}
+
+Complexidade: O(V)
+
+//LISTA (2 Questões)
+
+//Q3 (Implementação): Escreva a função void InserirAresta(p_grafo g, int u, int v) para um grafo não-orientado representado por lista de adjacências. Qual a complexidade?
+
+void InserirAresta(p_grafo g, int u, int v){
+    p_no novo1 = malloc(sizeof(struct no));
+    novo1->v = u;
+
+    p_no novo2 = malloc(sizeof(struct no));
+    novo2->v = v;
+
+    novo1->prox = g->adj[v];
+    g->adj[v] = novo1;
+
+    novo2->prox = g->adj[u];
+    g->adj[u] = novo2;
+}
+
+Complexidade: O(1)
+
+//Q4 (Usar Funções): Assuma que você tem a função int TemAresta(p_grafo g, int u, int v) para uma lista. Escreva int TemTriangulo(p_grafo g, int u, int v, int w) que verifica se os vértices u, v e w formam um triângulo (todos conectados entre si). Qual a complexidade?
+
+int TemTriangulo(p_grafo g, int u, int v, int w){
+    if (TemAresta(g, u, v) && TemAresta(g, u, w) && TemAresta(g, v, w)){
+        return 1;    
+    }
+    return 0;
+}
+
+Complexidade: O(grau(u) + grau(v) + grau(w))
+
+
+//BUSCA EM PROFUNDIDADE (DFS) (2 Questões)
+
+//Q5 (Implementação): Escreva a função recursiva void DFS(p_grafo g, int *visitado, int v) para uma matriz de adjacências, que marca todos os vértices alcançáveis a partir de v. Complexidade de tempo na matriz e na lista.
+
+void DFS(p_grafo g, int *visitado, int v){
+    visitado[v] = 1;
+    for (int i = 0; i < g->n; i++){
+        if (g->adj[v][i] && !visitado[i]){
+            DFS(g, visitado, i);        
+        }    
+    }
+}
+
+Complexidades matriz e lista: O (V²) e O(V + E)
+
+
