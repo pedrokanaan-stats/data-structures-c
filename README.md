@@ -2,7 +2,7 @@
 
 Repository containing my **C programming studies**, **exercises**, and **data structures implementations** developed during the **Datas Structures** course in my Statistics undergraduate degree at the University of Brasília (UnB).
 
-## The main goal of this repository was to build a solid foundation in low-level programming, memory management, and algorithmic efficiency.
+### The main goal of this repository was to build a solid foundation in low-level programming, memory management, and algorithmic efficiency.
 
 ## 🎯 Key Concepts Covered
 
@@ -10,6 +10,7 @@ Repository containing my **C programming studies**, **exercises**, and **data st
 - **Algorithm Analysis:** Time and space complexity (Big O notation) and performance trade-offs across different approaches.
 - **Data Structures:** Understanding how linked lists, stacks, queues, trees, and graphs work under the hood.
 - **Sorting Algorithms:** Logic and complexity comparison of classic sorting methods.
+
 
 ## 📂 Repository Structure
 
