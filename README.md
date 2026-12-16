@@ -1,6 +1,6 @@
 # C Learning & Data Structures
 
-Repository containing my **C programming studies**, **exercises**, and **data structures implementations** developed during the **Datas Structures** course in my Statistics undergraduate degree at the University of Brasília (UnB).
+Repository containing my **C programming studies**, **exercises**, and **data structures implementations** developed during the **Data Structures** course in my Statistics undergraduate degree at the University of Brasília (UnB).
 
 ### The main goal of this repository was to build a solid foundation in low-level programming, memory management, and algorithmic efficiency.
 
